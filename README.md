@@ -23,7 +23,7 @@ This is a full-featured e-commerce backend system that provides robust functiona
 - MongoDB database instance
 - npm or yarn package manager
 - Valid Stripe API keys for payment processing
-- Cloudinary/AWS credentials for file storage
+- Cloudinary credentials for file storage
 
 ## Installation & Setup
 
@@ -37,7 +37,7 @@ Ensure Node.js and MongoDB are installed on your system.
 
 # Clone the repository
 
-git clone [repository-url]
+git clone [https://github.com/salembalboul/social-Media-App.git]
 cd ecommerce-app
 
 # Install dependencies
@@ -74,24 +74,48 @@ Create a .env file with the following variables:
 - Email service configuration
 
 ## Project Structure
-
+```bash
 src/
 ├── module/
-│ ├── user/ # User management system
-│ ├── product/ # Product catalog management
-│ ├── brand/ # Brand management
-│ └── subCategory/ # Category hierarchy
+│ ├── user/              # User management & authentication
+│ ├── product/           # Product catalog & inventory
+│ ├── brand/             # Brand management
+│ ├── category/          # Category hierarchy
+│ ├── subCategory/       # Subcategory management
+│ ├── cart/              # Shopping cart operations
+│ ├── order/             # Order processing & management
+│ └── coupon/            # Discount & coupon system
 ├── common/
-│ └── service/ # Shared services (Payment, Email)
-└── utils/ # Utility functions and helpers
+│ └── service/           # Shared services
+│     ├── stripe.service.ts      # Payment processing
+│     ├── cloudinary.service.ts  # Image management
+│     ├── s3.service.ts          # AWS S3 storage
+│     └── token.service.ts       # JWT token management
+├── DB/
+│ └── models/            # Database models & schemas
+│     ├── user.model.ts
+│     ├── product.model.ts
+│     ├── brand.model.ts
+│     ├── category.model.ts
+│     ├── subCategory.model.ts
+│     ├── cart.model.ts
+│     ├── order.model.ts
+│     ├── coupon.model.ts
+│     └── otp.model.ts
+├── utils/
+│ └── email.event.ts     # Email utilities & events
+├── app.controller.ts    # Main application controller
+├── app.service.ts       # Core application service
+└── main.ts             # Application entry point
+```
 
 ## API Endpoints
 
-- Authentication: /auth - User registration and login
-- Products: /products - Product CRUD operations
-- Users: users - User profile management
-- Brands: /brands - Brand management
-- Categories: /categories - Category management
+- Authentication: /auth - User registration, login, and token management
+- Users: users - User profile management and operations
+- Products: /products - Product CRUD operations and catalog management
+- Brands: /brands - Brand management and operations
+- Categories: /categories - Category hierarchy management
 
 ## Testing
 
